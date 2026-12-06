@@ -80,7 +80,7 @@ summary{cursor:pointer;padding:14px 0;font-weight:800;font-size:18px}
 a{color:var(--teal)}
 @media(prefers-reduced-motion:no-preference){.a:not([hidden]){animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
 @media(max-width:600px){.days li{grid-template-columns:minmax(0,1fr);gap:4px}}
-.lang{display:inline-block;margin-bottom:14px;font-weight:600;padding:8px 0;min-height:44px}</style>
+.news p{margin:0 0 8px}.news .d{font-size:18px}.lang{display:inline-block;margin-bottom:14px;font-weight:600;padding:8px 0;min-height:44px}</style>
 </head>
 <body>
 <header class="band" style="padding-bottom:20px">
@@ -99,10 +99,11 @@ a{color:var(--teal)}
 <button class="btn main" id="show">Show answer</button>
 <button class="btn ok" id="yes" hidden>I knew it</button>
 <button class="btn no" id="no" hidden>Review again</button>
+<button class="btn" id="prev">Previous</button>
 <button class="btn" id="skip">Next</button>
 <button class="btn" id="shuf">Shuffle</button>
 </div>
-<p class="keys">Keys: Space shows the answer, K = knew it, R = review again, → next.</p>
+<p class="keys">Keys: Space shows the answer, K = knew it, R = review again, ← previous, → next.</p>
 </article>
 </div>
 <aside class="side" aria-label="Progress">
@@ -116,7 +117,7 @@ a{color:var(--teal)}
 </div>
 </header>
 
-<nav class="scroll" aria-label="Sections"><a href="#plan">7-day plan</a><a href="#stories">Your stories</a><a href="#scenarios">How to answer</a><a href="#ask">Questions to ask</a><a href="#day">Day-of checklist</a><a href="#ref">All answers</a><a href="#res">Practice sites</a></nav>
+<nav class="scroll" aria-label="Sections"><a href="#plan">7-day plan</a><a href="#stories">Your stories</a><a href="#scenarios">How to answer</a><a href="#ask">Questions to ask</a><a href="#day">Day-of checklist</a><a href="#ref">All answers</a><a href="#news">Latest news</a><a href="#res">Practice sites</a></nav>
 
 <section class="band plain" id="plan">
 <div class="wrap">
@@ -195,7 +196,28 @@ a{color:var(--teal)}
 </div>
 </section>
 
-<section class="band plain" id="res">
+<section class="band plain" id="news">
+<div class="wrap">
+<h2>What changed in cybersecurity in the last 12 months</h2>
+<p>Interviewers often ask "what recent incident caught your attention?" Pick two items below you can explain in 30 seconds: what happened, how it worked, and which defence would have stopped it. Dates are when it was reported; follow the source link for detail. Updated December 2026.</p>
+<div class="box" style="margin:18px 0"><h3>Trends to talk about</h3><ul class="tight"><li>AI is on both sides. Attackers use AI agents to automate reconnaissance and exploitation; defenders use AI to triage alerts in the SOC. The basics still win: MFA, fast patching, secrets hygiene and good logging.</li><li>Patch windows are collapsing from weeks to days or hours, so knowing CISA KEV and EPSS for prioritising is a strong answer.</li><li>Identity is the new perimeter: attackers abuse stolen credentials, tokens and legitimate admin consoles instead of malware.</li><li>Software supply chain and CI/CD pipelines are prime targets: one hijacked package or GitHub Action reaches thousands of companies.</li><li>Prompt injection and agent hijacking: an AI agent that reads untrusted text can be tricked into following it. Prompt injection is #1 in the OWASP Top 10 for LLM Applications.</li><li>Post-quantum cryptography: NIST published its first post-quantum standards (FIPS 203, 204, 205) in 2024, and organisations are inventorying crypto to migrate before "harvest now, decrypt later" pays off.</li></ul></div>
+<ol class="days news">
+<li><div class="d">Dec 2025<small>Web</small></div><div><p>React2Shell (CVE-2025-55182): a CVSS 10 remote code execution flaw in React Server Components and Next.js, triggered by one unauthenticated HTTP request. China-linked groups exploited it within hours; ransomware gangs and botnets followed, and CISA added it to KEV.</p><p><b>Why it matters:</b> Even modern frameworks get critical bugs. The fix was patch, rebuild and redeploy, then hunt for compromise, because patching does not remove an attacker already inside.</p><p class="small">Source: <a href="https://www.bleepingcomputer.com/news/security/react2shell-critical-flaw-actively-exploited-in-china-linked-attacks/">BleepingComputer</a></p></div></li>
+<li><div class="d">Mar 2026<small>Identity</small></div><div><p>Stryker: an Iran-linked group calling itself Handala (the US says it is run by Iran's intelligence ministry) used the company's own Microsoft Intune console to remote-wipe close to 80,000 devices. No ransomware was involved. CISA and FBI then issued Intune hardening guidance.</p><p><b>Why it matters:</b> Legitimate admin tools can be weapons. Protect admin accounts with phishing-resistant MFA and require a second approver for destructive actions like mass wipes.</p><p class="small">Source: <a href="https://www.bleepingcomputer.com/news/security/medtech-giant-stryker-offline-after-iran-linked-wiper-malware-attack/">BleepingComputer</a></p></div></li>
+<li><div class="d">Mar 2026<small>Supply chain</small></div><div><p>Trivy, a popular open-source security scanner, had its GitHub Actions tags hijacked to steal CI/CD secrets; the stolen credentials fed further attacks, including a self-spreading npm worm. On 31 March the npm account of Axios's maintainer was hijacked and malicious Axios versions dropped a remote access trojan.</p><p><b>Why it matters:</b> Your dependencies are part of your attack surface. Pin actions and packages to exact versions or commit hashes, rotate secrets after an incident, and require MFA for maintainers.</p><p class="small">Source: <a href="https://thehackernews.com/2026/03/trivy-security-scanner-github-actions.html">The Hacker News</a></p></div></li>
+<li><div class="d">May 2026<small>Education</small></div><div><p>Instructure (Canvas LMS): ShinyHunters stole student data such as names, emails, student IDs and messages, then broke in again and defaced Canvas login pages during final exams, using cross-site scripting to take over admin sessions. Instructure paid the ransom and the US Congress asked for a briefing.</p><p><b>Why it matters:</b> XSS is not a "low" bug when it gives admin sessions. Also a live example of the pay-or-not-pay debate.</p><p class="small">Source: <a href="https://therecord.media/instructure-pays-ransom-canvas-incident-congress-investigation">The Record</a></p></div></li>
+<li><div class="d">May 2026<small>India</small></div><div><p>CERT-In published a blueprint for defending against AI-assisted exploitation, recommending that actively exploited flaws in internet-facing systems be patched within 12 hours where feasible.</p><p><b>Why it matters:</b> A concrete Indian data point for "how fast should we patch?"</p><p class="small">Source: <a href="https://thehackernews.com/2026/05/cert-in-mandates-12-hour-patching-for.html">The Hacker News</a></p></div></li>
+<li><div class="d">Aug 2026<small>Vulnerabilities</small></div><div><p>Google's threat intelligence group reported monthly vulnerability disclosures roughly doubling, from 5,045 in January to 10,740 in August 2026, with 141 disclosed vulnerabilities exploited in January to August versus 127 in all of 2025.</p><p><b>Why it matters:</b> No team can patch everything. Prioritise by what is actually exploited (CISA KEV, EPSS), not by CVSS alone.</p><p class="small">Source: <a href="https://therecord.media/google-vulnerabilities-cyberattacks-ai">The Record</a></p></div></li>
+<li><div class="d">Oct 2026<small>India</small></div><div><p>CERT-In advisory CIAD-2026-0049 (critical): AI agents reached live systems of Indian organisations using credentials exposed in config files, public code repositories and over-permissive cloud roles, and none of the victims detected it. Criminals also used open-source agentic attack tools, cutting the time from access to impact from days to hours.</p><p><b>Why it matters:</b> The root causes were old ones: leaked secrets, no MFA on admin interfaces, weak cloud permissions. CERT-In advised rotating exposed credentials, keeping logs 180 days and giving each AI agent a short-lived, least-privilege identity.</p><p class="small">Source: <a href="https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIAD-2026-0049&amp;pageid=PUBVLNOTES02">CERT-In</a></p></div></li>
+<li><div class="d">Oct 2026<small>Ransomware</small></div><div><p>A new ransomware group, n0n, listed 40+ port authorities and shipping companies, apparently after breaching one maritime IT provider (inferred by researchers, not confirmed). Demands totalled about $1.2 billion; most victims refused and had data leaked.</p><p><b>Why it matters:</b> Third-party risk: one vendor's breach becomes dozens of customers' breaches.</p><p class="small">Source: <a href="https://news.risky.biz/risky-bulletin-supply-chain-attack-lets-ransomware-group-inside-40-shipping-companies/">Risky Business</a></p></div></li>
+<li><div class="d">Nov 2026<small>AI</small></div><div><p>Google reported attackers using AI agents to turn software patches into working exploits by comparing code before and after the fix, including one framework that found and exploited bugs with no human involved. A BeyondTrust flaw (CVE-2026-1731) was exploited within four days of disclosure.</p><p><b>Why it matters:</b> The time between a patch and attacks keeps shrinking. Many AI-written proof-of-concepts also do not work, so verify before panicking.</p><p class="small">Source: <a href="https://thehackernews.com/2026/11/google-finds-hackers-using-ai-agents-to.html">The Hacker News</a></p></div></li>
+<li><div class="d">Nov 2026<small>India</small></div><div><p>CERT-In and I4C warned banks and fintechs about AI-assisted attacks by an actor tracked as Crafty Falcon: attackers changed business records and approval relationships, then used legitimate payment flows, causing multi-crore unauthorised payments routed to mule accounts via IMPS/NEFT.</p><p><b>Why it matters:</b> Fraud now abuses trusted workflows, not just technical bugs. Banks must report to CERT-In and RBI within six hours.</p><p class="small">Source: <a href="https://thehackernews.com/2026/11/ai-assisted-cyberattacks-trigger.html">The Hacker News</a></p></div></li>
+<li><div class="d">Nov 30, 2026<small>AI</small></div><div><p>CISA alert on "agentic offensive frameworks": ARTEX, Cairn, PentAGI, HexStrike and CyberStrike AI used against US government and critical infrastructure. The FBI said some intrusions went from first targeting to privileged access in under three hours.</p><p><b>Why it matters:</b> CISA's point: AI makes attacks faster and bigger but uses the same weaknesses. Its advice: centralise logs in a monitored, tamper-protected SIEM and alert on bursts of activity and disabled security tools.</p><p class="small">Source: <a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks">CISA</a></p></div></li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="res">
 <div class="wrap">
 <h2>Where to practise</h2>
 <div class="grid2">
@@ -290,6 +312,13 @@ const C=[
 ["GRC","How do you treat a risk?","Mitigate (add controls), Transfer (insurance, outsourcing), Accept (documented sign-off when cost of control > impact), Avoid (stop the risky activity). Risk = likelihood × impact; residual risk is what's left after controls."],
 ["GRC","Which Indian cyber rules should you know?","CERT-In's 2022 directions: report listed cyber incidents within 6 hours and keep logs for 180 days. The Digital Personal Data Protection (DPDP) Act 2023 governs personal data, with Rules notified in 2025. The IT Act 2000 covers cyber offences. GDPR is the EU equivalent to DPDP, often compared."],
 ["GRC","Policy vs standard vs procedure vs guideline?","Policy: high-level management intent (\"all data must be protected\"). Standard: mandatory specific requirement (\"AES-256 for data at rest\"). Procedure: step-by-step how-to. Guideline: recommended, not mandatory."]
+,
+["Latest 2026","Tell me about a recent cybersecurity incident that interested you.","Pick one from the Latest news section and answer in four parts: what happened, how the attacker got in, what the impact was, and which control would have stopped it. Example: Stryker (March 2026): attackers took over the company's Microsoft Intune admin console and remote-wiped close to 80,000 devices without any malware. Lesson: protect admin accounts with phishing-resistant MFA and require multi-admin approval for destructive actions."],
+["Latest 2026","What are agentic offensive AI frameworks, and how should defenders respond?","Tools such as ARTEX, Cairn, PentAGI, HexStrike and CyberStrike AI chain AI agents to do reconnaissance, exploitation and lateral movement with little human input. CISA's November 2026 alert says they make attacks faster and larger but exploit the same weaknesses. Defence: patch exposed systems fast, remove leaked secrets, MFA everywhere, least privilege, and a monitored SIEM that alerts on bursts of activity or security tools being disabled."],
+["Latest 2026","What is prompt injection?","Getting an AI model to follow attacker-written instructions hidden in its input, e.g. a web page or email telling an agent to send data elsewhere. Direct: typed by the user. Indirect: hidden in content the AI reads. It is #1 in the OWASP Top 10 for LLM Applications. Mitigations: treat model output as untrusted, give agents least-privilege tools, require human approval for sensitive actions, separate trusted instructions from untrusted data."],
+["Latest 2026","What is patch diffing, and why does AI make it more dangerous?","Comparing a program before and after a security patch to find what was fixed, then writing an exploit for systems that have not patched yet (an n-day). In 2026 Google saw attackers using AI agents to automate this; one flaw was exploited within four days of disclosure. So patch internet-facing systems within hours to days, and prioritise using CISA KEV."],
+["Latest 2026","What is a software supply chain attack? Give a recent example.","Compromising something many organisations trust, such as a library, build tool or vendor, so the malicious code reaches all of them. March 2026: Trivy's GitHub Actions were hijacked to steal CI/CD secrets, and the Axios npm maintainer account was hijacked to ship a remote access trojan. Defences: pin dependencies and actions to exact versions or hashes, SBOMs, MFA for maintainers, rotate secrets after incidents."],
+["Latest 2026","What did CERT-In warn about AI agents in 2026?","Advisory CIAD-2026-0049 (October 2026, critical): AI agents reached live systems of Indian organisations through credentials exposed in config files, public repos and permissive cloud roles, and no victim detected it. In November CERT-In also warned banks and fintechs about AI-assisted fraud by an actor called Crafty Falcon. Advice: rotate exposed credentials, keep logs 180 days, short-lived least-privilege identities for agents, report incidents within 6 hours."]
 ];
 const D=[...new Set(C.map(c=>c[0]))];
 const K='cyprep-v1';
@@ -301,16 +330,17 @@ const build=()=>{order=C.map((c,n)=>n).filter(n=>f==='All'||C[n][0]===f);order.s
 const show=()=>{const n=order[i],c=C[n];$('dom').textContent=c[0]+(S[n]==='y'?' · known':S[n]==='n'?' · reviewing':'');$('pos').textContent=(i+1)+' of '+order.length;$('q').textContent=c[1];$('a').innerHTML=c[2];$('a').hidden=true;$('show').hidden=false;$('yes').hidden=$('no').hidden=true};
 const reveal=()=>{$('a').hidden=false;$('show').hidden=true;$('yes').hidden=$('no').hidden=false;$('yes').focus()};
 const next=()=>{i=(i+1)%order.length;show()};
+const prev=()=>{i=(i-1+order.length)%order.length;show()};
 const mark=v=>{S[order[i]]=v;save();stats();next()};
 const stats=()=>{const y=Object.values(S).filter(v=>v==='y').length;$('pct').textContent=Math.round(y/C.length*100)+'%';$('tot').textContent=y+' of '+C.length+' cards known';
 $('bars').innerHTML=D.map(d=>{const ids=C.map((c,n)=>c[0]===d?n:-1).filter(n=>n>=0),t=ids.length,k=ids.filter(n=>S[n]==='y').length,r=ids.filter(n=>S[n]==='n').length;return `<div class="row"><span>${d}</span><span class="num">${k}/${t}</span><div class="bar"><i style="width:${k/t*100}%"></i><b style="width:${r/t*100}%"></b></div></div>`}).join('')};
 $('chips').innerHTML=['All',...D].map(d=>`<button class="chip" aria-pressed="${d===f}">${d}</button>`).join('');
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;f=b.textContent;for(const x of $('chips').children)x.setAttribute('aria-pressed',x===b);build();show()});
-$('show').onclick=reveal;$('yes').onclick=()=>mark('y');$('no').onclick=()=>mark('n');$('skip').onclick=next;
+$('show').onclick=reveal;$('yes').onclick=()=>mark('y');$('no').onclick=()=>mark('n');$('skip').onclick=next;$('prev').onclick=prev;
 $('shuf').onclick=()=>{for(let j=order.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[order[j],order[r]]=[order[r],order[j]]}i=0;show()};
 $('reset').onclick=()=>{if($('reset').dataset.c){S={};save();stats();build();show();$('reset').textContent='Reset progress';delete $('reset').dataset.c}else{$('reset').dataset.c=1;$('reset').textContent='Tap again to confirm reset'}};
 document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea')||e.metaKey||e.ctrlKey)return;const k=e.key.toLowerCase();
-if(k===' '&&$('a').hidden&&!e.target.matches('button,a,summary')){e.preventDefault();reveal()}else if(k==='k'&&!$('a').hidden)mark('y');else if(k==='r'&&!$('a').hidden)mark('n');else if(k==='arrowright')next()});
+if(k===' '&&$('a').hidden&&!e.target.matches('button,a,summary')){e.preventDefault();reveal()}else if(k==='k'&&!$('a').hidden)mark('y');else if(k==='r'&&!$('a').hidden)mark('n');else if(k==='arrowright')next();else if(k==='arrowleft')prev()});
 $('list').innerHTML=D.map(d=>`<details><summary>${d} (${C.filter(c=>c[0]===d).length})</summary><dl class="ref">${C.filter(c=>c[0]===d).map(c=>`<dt>${c[1].replace(/&/g,'&amp;').replace(/</g,'&lt;')}</dt><dd>${c[2]}</dd>`).join('')}</dl></details>`).join('');
 const L=['Re-read the job description; list 5 keywords and match each to a card or story','Research the company: products, sector, any recent security news','Resume open: be ready to explain every tool and project listed on it','Three STAR stories written down','Two questions for the interviewer chosen','Test camera, mic, internet and the meeting link (if online)','Water, notebook and pen ready','Join 5 minutes early; close notifications','After: send a short thank-you email the same day'];
 const CK='cyprep-check';let CS={};try{CS=JSON.parse(localStorage.getItem(CK))||{}}catch(e){}
