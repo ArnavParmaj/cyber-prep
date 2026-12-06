@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cybersec Prep Hinglish</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study kit, calm and exact
+   IDEA a deck of revision cards plus a printed week planner
+   PICTURE the live flashcard, large, with domain progress bars beside it
+   COLOUR pale pink ground, ink, teal for known, claret for review
+   TYPE Libre Franklin 800 + Libre Franklin
+   LAYOUT laptop: card left 2/3, progress right 1/3; phone: title, card, progress */
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f3e9e4);--mute:light-dark(#5e534f,#b7a9a2);--card:light-dark(#fff,#2a201c);--line:light-dark(#e8c9c0,#3d302b);--teal:light-dark(#0d7680,#3fb3bd);--claret:light-dark(#990f3d,#e0507f);--soft:light-dark(#fff3ef,#241b18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 10px;text-wrap:balance}
+h2{font-size:30px;line-height:1.1;letter-spacing:-.02em;font-weight:800;margin:0 0 14px;text-wrap:balance}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:17px;color:var(--mute)}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--line);background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:999px;font-weight:600;font-size:14px}
+nav a:hover,nav a:focus-visible{background:var(--card)}
+.top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;margin-top:22px}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.chip{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{background:var(--card);border-radius:14px;padding:clamp(20px,3vw,36px);min-height:380px;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line),0 10px 0 -4px var(--soft),0 11px 0 -4px var(--line),0 20px 0 -8px var(--soft),0 21px 0 -8px var(--line)}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute);margin-bottom:14px;flex-wrap:wrap}
+.tag{font-weight:600;color:var(--teal)}
+.q{font-size:clamp(22px,2.6vw,30px);line-height:1.2;font-weight:800;letter-spacing:-.01em;margin:0 0 16px;text-wrap:balance}
+.a{border-top:2px solid var(--line);padding-top:14px;font-size:16px}
+.a[hidden]{display:none}
+.a ul{margin:6px 0 0;padding-left:20px}.a li{margin:3px 0}
+.a code,code{font-size:14px;background:var(--soft);padding:3px 8px;border-radius:4px;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:18px}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--soft);font-weight:600}
+.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.ok{background:var(--teal);color:#fff;border-color:var(--teal)}
+.btn.no{background:var(--claret);color:#fff;border-color:var(--claret)}
+.keys{font-size:13px;color:var(--mute);margin-top:12px}
+.side{background:var(--card);border-radius:14px;padding:20px}
+.big{font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1;letter-spacing:-.03em}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin:10px 0;font-size:14px}
+.bar{grid-column:1/-1;height:8px;background:var(--soft);border-radius:4px;overflow:hidden;display:flex}
+.bar i{background:var(--teal);display:block}.bar b{background:var(--claret);display:block}
+.num{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mute)}
+.legend{font-size:13px;color:var(--mute);display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:var(--teal)}
+.legend span.r::before{background:var(--claret)}
+.plain{background:var(--card)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.box{background:var(--soft);border-radius:12px;padding:18px}
+.days{list-style:none;margin:0;padding:0}
+.days li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.days .d{font-weight:800;font-size:22px;line-height:1.1}
+.days .d small{display:block;font-size:13px;font-weight:600;color:var(--mute)}
+ul.tight{padding-left:20px;margin:6px 0}ul.tight li{margin:4px 0}
+.check{list-style:none;padding:0;margin:0}
+.check li{border-top:1px solid var(--line)}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer}
+.check input{width:22px;height:22px;flex:none;accent-color:var(--teal);margin-top:2px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:14px 0;font-weight:800;font-size:18px}
+.ref dt{font-weight:600;margin-top:12px}.ref dd{margin:4px 0 0;color:var(--ink)}
+.ref dd ul{margin:4px 0;padding-left:20px}
+.small{font-size:13px;color:var(--mute)}
+a{color:var(--teal)}
+@media(prefers-reduced-motion:no-preference){.a:not([hidden]){animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+@media(max-width:600px){.days li{grid-template-columns:minmax(0,1fr);gap:4px}}
+.lang{display:inline-block;margin-bottom:14px;font-weight:600;padding:8px 0;min-height:44px}</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:20px">
+<div class="wrap">
+<a class="lang" href="en.html" lang="en">Read in English</a>
+<h1>Cybersecurity internship interview prep (Hinglish)</h1>
+<p class="lede">Cards tab tak practice karo jab tak har topic ka bar teal na ho jaaye, 7-day plan follow karo, aur stories aur questions ready karke interview mein jao. Tumhari progress isi browser mein save hoti hai. Questions English mein hain kyunki interviewer English mein hi puchega; answers Hinglish mein hain.</p>
+<div class="top">
+<div>
+<div class="chips" id="chips" role="group" aria-label="Topic choose karo"></div>
+<article class="card" aria-live="polite">
+<div class="meta"><span class="tag" id="dom"></span><span id="pos"></span></div>
+<p class="q" id="q"></p>
+<div class="a" id="a" hidden></div>
+<div class="acts">
+<button class="btn main" id="show">Answer dikhao</button>
+<button class="btn ok" id="yes" hidden>Mujhe aata tha</button>
+<button class="btn no" id="no" hidden>Phir se revise karna hai</button>
+<button class="btn" id="skip">Next</button>
+<button class="btn" id="shuf">Shuffle</button>
+</div>
+<p class="keys">Keys: Space se answer dikhega, K = aata tha, R = phir se revise, → next.</p>
+</article>
+</div>
+<aside class="side" aria-label="Progress">
+<div class="big" id="pct">0%</div>
+<p class="small" id="tot" style="margin-top:6px"></p>
+<div id="bars"></div>
+<div class="legend"><span>Aata tha</span><span class="r">Revise karna hai</span></div>
+<button class="btn" id="reset" style="margin-top:16px;width:100%">Progress reset karo</button>
+</aside>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections"><a href="#plan">7-day plan</a><a href="#stories">Tumhari stories</a><a href="#scenarios">Answer kaise dein</a><a href="#ask">Interviewer se kya puchein</a><a href="#day">Checklist</a><a href="#ref">Saare answers</a><a href="#res">Practice sites</a></nav>
+
+<section class="band plain" id="plan">
+<div class="wrap">
+<h2>Saat din, roz ek ghanta kaafi hai</h2>
+<p>Har din: 30 minute us din ke cards pe, 20 minute hands-on, aur 10 minute answers bol ke practice. Interviewers yeh judge karte hain ki tum sochte kaise ho, isliye bol ke practice karna zaroori hai.</p>
+<ol class="days">
+<li><div class="d">Day 1<small>Networking</small></div><div>OSI aur TCP/IP, handshake, ports, DNS, "what happens when you type a URL". Hands-on: Wireshark kholo, koi website load karo, aur usme DNS query, TCP handshake aur TLS Client Hello dhoondo.</div></li>
+<li><div class="d">Day 2<small>Fundamentals</small></div><div>CIA, AuthN vs AuthZ, hashing vs encryption vs encoding, TLS, PKI, signatures. Hands-on: <code>sha256sum</code> se ek file hash karo, browser mein kisi site ki certificate chain inspect karo.</div></li>
+<li><div class="d">Day 3<small>Web security</small></div><div>OWASP Top 10, SQLi, XSS, CSRF, SSRF, IDOR, cookies, JWT. Hands-on: PortSwigger Web Security Academy ke 3 labs karo (ek SQLi, ek XSS, ek access control).</div></li>
+<li><div class="d">Day 4<small>Systems</small></div><div>Linux permissions aur logs, Windows event IDs, Active Directory aur Kerberos. Hands-on: TryHackMe ka "Linux Fundamentals" ya "Active Directory Basics".</div></li>
+<li><div class="d">Day 5<small>Blue team</small></div><div>SIEM, incident response, MITRE ATT&amp;CK, phishing analysis, SPF/DKIM/DMARC. Hands-on: apne inbox ke kisi real spam email ke headers padho aur SPF/DKIM results check karo.</div></li>
+<li><div class="d">Day 6<small>Offense and GRC</small></div><div>Pentest phases, Nmap, Burp, CVE/CVSS, NIST CSF, risk, Indian rules (CERT-In, DPDP). Hands-on: <code>scanme.nmap.org</code> (Nmap iski permission deta hai) ya apne VM pe <code>nmap -sV</code> chalao.</div></li>
+<li><div class="d">Day 7<small>Mock interview</small></div><div>Kisi dost se "All" mein se 15 random cards aur 3 scenarios puchwao. Apni 3 stories polish karo, company research karo (uske products, uske sector ke recent breaches, job description ke keywords), aur questions ready rakho.</div></li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="stories">
+<div class="wrap">
+<h2>Teen stories ready rakho, tees answers nahi</h2>
+<div class="grid2">
+<div class="box"><h3>Tell me about yourself (60 seconds)</h3><p>Present: tum kya padh rahe ho aur security ka kaunsa area pasand hai. Past: ek project ya lab jo yeh prove kare. Future: yeh internship agla step kyun hai. Wahin ruk jao; aage unhe puchne do.</p></div>
+<div class="box"><h3>A project you are proud of</h3><p>STAR use karo: Situation, Task, Action, Result. Tools ke naam lo, kya toota, tumne debug kaise kiya, aur ek number (kitne hosts scan kiye, kitni vulns mili, kitna time bacha). Agar koi project nahi hai, toh is hafte ek TryHackMe ya HackTheBox box karo aur uska write-up likho.</p></div>
+<div class="box"><h3>A failure or a hard problem</h3><p>Kuch real aur chhota choose karo. Zyada time is pe do ki uske baad tumne kya badla. Kabhi kisi teammate ko blame mat karo.</p></div>
+<div class="box"><h3>Why cybersecurity? How do you stay updated?</h3><p>Ek sachcha moment jahan se interest shuru hua. Phir concrete sources jo tum sach mein padhte ho: The Hacker News, BleepingComputer, Krebs on Security, SANS Internet Storm Center, Darknet Diaries podcast. Kisi ek recent incident pe baat karne ke liye ready raho jiske baare mein tumne padha ho.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band plain" id="scenarios">
+<div class="wrap">
+<h2>"What would you do" questions mein is order mein bol ke socho</h2>
+<div class="grid2">
+<div><ul class="tight">
+<li><b>Clarify:</b> ek-do questions pucho (kaunse systems, kaunsa alert, abhi tak kya pata hai).</li>
+<li><b>Contain first:</b> gehraai se investigate karne se pehle failna roko, aur evidence bachao (machine wipe mat karo).</li>
+<li><b>Investigate:</b> kaunse logs, kaunse tools, tum kya dhoondhoge.</li>
+<li><b>Fix and recover:</b> cause hatao, restore karo, verify karo.</li>
+<li><b>Learn:</b> report karo, escalate karo, detection improve karo.</li>
+</ul></div>
+<div class="box"><h3>"I don't know" bolna</h3><p>Seedha bolo, phir reason karo: "I haven't used that, but I'd expect it works like X because Y, and I'd check Z." Interns ke interviewers bluff se kahin zyada reasoning aur honesty ko reward karte hain, aur bluff woh hamesha pakad lete hain.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="ask">
+<div class="wrap">
+<h2>Inme se do-teen questions unse pucho</h2>
+<p>Yeh interviewer se English mein hi puchne hain, isliye English mein rakhe hain.</p>
+<div class="grid2">
+<ul class="tight">
+<li>What would a typical week look like for an intern on this team?</li>
+<li>What does success look like by the end of the internship?</li>
+<li>Which tools does the team use day to day (SIEM, EDR, scanners)?</li>
+</ul>
+<ul class="tight">
+<li>What's a recent security challenge the team solved that you're proud of?</li>
+<li>How does the team learn: certifications, labs, CTFs, mentoring?</li>
+<li>Have past interns moved into full-time roles here?</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="band plain" id="day">
+<div class="wrap">
+<h2>Interview se ek din pehle aur us din ki checklist</h2>
+<ul class="check" id="check"></ul>
+</div>
+</section>
+
+<section class="band" id="ref">
+<div class="wrap">
+<h2>Saare cards, topic ke hisaab se</h2>
+<p>Bus mein padhne ke liye. Upar wale cards ka hi content hai.</p>
+<div id="list"></div>
+</div>
+</section>
+
+<section class="band plain" id="res">
+<div class="wrap">
+<h2>Practice kahan karein</h2>
+<div class="grid2">
+<ul class="tight">
+<li><a href="https://portswigger.net/web-security">PortSwigger Web Security Academy</a>: free web labs, OWASP topics ke liye best.</li>
+<li><a href="https://tryhackme.com">TryHackMe</a>: guided rooms; "Pre Security" aur "SOC Level 1" paths.</li>
+<li><a href="https://www.hackthebox.com">Hack The Box</a>: mushkil machines, project stories ke liye badhiya.</li>
+</ul>
+<ul class="tight">
+<li><a href="https://picoctf.org">picoCTF</a>: beginners ke liye CTF puzzles.</li>
+<li><a href="https://attack.mitre.org">MITRE ATT&amp;CK</a>: 5 techniques browse karo jo tum explain kar sako.</li>
+<li><a href="https://owasp.org/Top10/">OWASP Top 10</a>: har category ka summary padho.</li>
+</ul>
+</div>
+<p class="small" style="margin-top:20px">Sirf un systems ko scan ya attack karo jo tumhare apne hain ya jinke liye written permission hai. Interview mein yeh bolne se bhi points milte hain.</p>
+</div>
+</section>
+
+<script>
+{
+const C=[
+["Networking","Name the OSI layers with an example of each.","<ul><li>7 Application: HTTP, DNS, SMTP</li><li>6 Presentation: encoding, compression, encryption formats</li><li>5 Session: sessions ko set up aur close karna</li><li>4 Transport: TCP, UDP, ports</li><li>3 Network: IP, ICMP, routers</li><li>2 Data link: Ethernet, MAC addresses, switches, ARP</li><li>1 Physical: cables, radio</li></ul>Yaad rakhne ka trick (7→1): All People Seem To Need Data Processing. TCP/IP model in sabko 4 layers mein merge karta hai: Application, Transport, Internet, Link."],
+["Networking","TCP vs UDP?","TCP connection-oriented hai: handshake hota hai, data order mein aata hai, lost packets dobara bhejta hai, flow control karta hai (web, SSH, email). UDP connectionless hai: koi guarantee nahi, kam overhead, zyada fast (DNS queries, VoIP, video, games). Security angle: UDP mein handshake nahi hota, isliye source spoofing aur amplification attacks aasaan ho jaate hain."],
+["Networking","Explain the TCP three-way handshake. What is a SYN flood?","Client SYN bhejta hai → server SYN-ACK reply karta hai → client ACK bhejta hai, connection open. SYN flood mein attacker bahut saare SYN bhejta hai (aksar spoofed) aur unhe kabhi complete nahi karta, jisse server ki half-open connection table bhar jaati hai. Defences: SYN cookies, rate limiting, upstream DDoS protection."],
+["Networking","Common ports you should know?","20/21 FTP, 22 SSH, 23 Telnet, 25 SMTP, 53 DNS, 80 HTTP, 88 Kerberos, 110 POP3, 143 IMAP, 389 LDAP (636 LDAPS), 443 HTTPS, 445 SMB, 1433 MSSQL, 3306 MySQL, 3389 RDP, 5432 PostgreSQL. Bonus: 445 aur 3389 agar internet pe exposed hain toh yeh classic red flags hain."],
+["Networking","What happens when you type google.com into a browser and press Enter?","<ul><li>Browser pehle apna cache check karta hai, phir OS resolver, phir DNS server (recursive lookup: root → .com → google ka nameserver) se IP leta hai.</li><li>Port 443 pe TCP handshake.</li><li>TLS handshake: certificate trusted CAs ke against check hota hai, session keys agree hoti hain.</li><li>HTTP GET request jaati hai; server response deta hai (shayad redirect kare, cookies set kare).</li><li>Browser HTML parse karta hai, CSS/JS/images fetch karta hai, page render karta hai.</li></ul>Extra depth ke liye gateway tak pahunchne ke liye ARP aur router pe NAT bhi mention karo."],
+["Networking","Main DNS record types, and attacks on DNS?","Records: A (IPv4), AAAA (IPv6), CNAME (alias), MX (mail), TXT (SPF/DKIM/verification), NS (nameservers), PTR (reverse). Attacks: cache poisoning/spoofing (fake answers), DNS tunnelling (queries ke andar data chhupa ke exfiltrate karna), amplification DDoS, domain hijacking, typosquatting. DNSSEC records ko sign karta hai taaki spoofing ruk sake."],
+["Networking","What is ARP, and what is ARP spoofing?","ARP local network pe IP ko MAC address se map karta hai. Isme koi authentication nahi hota, isliye attacker fake ARP replies bhej ke khud ko gateway bata sakta hai aur man-in-the-middle ban jaata hai. Defences: switches pe dynamic ARP inspection, critical hosts ke liye static entries, encrypted protocols taaki intercept hua traffic bekaar ho."],
+["Networking","What are the private IP ranges? What does NAT do?","10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 (saath mein 127.0.0.0/8 loopback, 169.254.0.0/16 link-local). NAT router pe addresses rewrite karke bahut saare private hosts ko ek public IP share karne deta hai. Yeh internal addresses chhupata hai, lekin akela firewall nahi hai."],
+["Networking","How many usable hosts in a /24? A /26?","/24 = 256 addresses, 254 usable (network aur broadcast hata ke). /26 = 64 addresses, 62 usable. Formula: 2^(32 − prefix) − 2."],
+["Networking","Firewall vs IDS vs IPS vs WAF?","Firewall rules ke basis pe traffic allow/block karta hai (stateless har packet alag check karta hai; stateful connections track karta hai). IDS detect karke alert deta hai, traffic ke raaste mein nahi baithta. IPS inline baithta hai aur block kar sakta hai. WAF HTTP inspect karke SQLi aur XSS jaise web attacks block karta hai. Detection signature-based (known patterns) ya anomaly-based (normal se alag behaviour) ho sakta hai."],
+["Networking","What does a VPN do? IPsec vs SSL/TLS VPN?","VPN ek encrypted tunnel banata hai taaki untrusted network pe traffic private rahe aur user remote network pe dikhe. IPsec layer 3 pe kaam karta hai (aksar site-to-site). SSL/TLS VPNs 443 pe chalte hain aur remote users ke liye common hain. VPN traffic ko local network se chhupata hai, VPN provider se nahi."],
+["Fundamentals","Explain the CIA triad with an example of an attack on each.","Confidentiality: data sirf authorised log dekh sakein (attack: data breach, sniffing). Integrity: data bina pata chale change na ho (attack: tampering, MITM jo transaction badal de). Availability: zarurat ke time systems up rahein (attack: DDoS, ransomware). Kuch log isme Authenticity aur Non-repudiation bhi jodte hain."],
+["Fundamentals","Authentication vs authorization?","Authentication: prove karna ki tum kaun ho (password, OTP, fingerprint). Authorization: pehchaan hone ke baad tum kya kar sakte ho (roles, permissions). AAA mein Accounting bhi aata hai: tumne kya kiya uska log. Order: pehle authenticate, phir authorize."],
+["Fundamentals","Encoding vs hashing vs encryption?","Encoding (Base64, URL encoding) sirf transport ke liye format badalta hai; koi bhi reverse kar sakta hai, koi key nahi, yeh security nahi hai. Hashing (SHA-256) one-way aur fixed length hota hai; integrity aur password storage ke liye use hota hai. Encryption (AES, RSA) key se reversible hai; confidentiality ke liye use hota hai."],
+["Fundamentals","Symmetric vs asymmetric encryption?","Symmetric: ek shared key, fast (AES, ChaCha20); problem yeh hai ki key safely share kaise karein. Asymmetric: public/private key pair, slow (RSA, ECC); key exchange solve karta hai aur signatures possible banata hai. Real systems hybrid hote hain: asymmetric se key agree karo, phir data ke liye symmetric (yahi TLS hai)."],
+["Fundamentals","How should passwords be stored?","Kabhi plaintext nahi, kabhi reversible encryption nahi. Slow, salted password hash use karo: Argon2, bcrypt ya scrypt (zarurat ho toh PBKDF2). Har user ka unique salt rainbow tables ko fail karta hai aur same passwords ke hash alag bana deta hai. MD5/SHA-1 ya plain SHA-256 bhi bahut fast hain, isliye GPUs unhe brute-force kar lete hain."],
+["Fundamentals","Walk through a TLS handshake.","TLS 1.3 roughly: Client Hello (supported ciphers, key share) → Server Hello (chosen cipher, uska key share) + certificate + signature jo prove kare ki private key uske paas hai → client certificate chain ko trusted CA tak aur hostname verify karta hai → dono (EC)DHE se same session keys derive karte hain → encrypted symmetric traffic. Ephemeral keys forward secrecy dete hain: baad mein server key chori ho bhi jaaye toh purane sessions decrypt nahi honge."],
+["Fundamentals","How does a digital signature work?","Sender message ka hash banata hai aur us hash ko apni private key se sign karta hai. Receiver sender ki public key se verify karta hai aur hashes compare karta hai. Isse integrity, authenticity aur non-repudiation milti hai. (Secrecy ke liye receiver ki public key se encrypt karo; proof ke liye apni private key se sign karo.)"],
+["Fundamentals","What is PKI / a certificate authority?","Public Key Infrastructure public keys ko identities se jodta hai. CA certificates (X.509) sign karta hai jo kehte hain ki yeh key is domain ki hai. Browsers root CAs pe trust karte hain, jo intermediates ko sign karte hain, jo site certificates ko sign karte hain: yahi chain of trust hai. Revocation CRL ya OCSP se hota hai."],
+["Fundamentals","Vulnerability vs threat vs risk vs exploit?","Vulnerability: ek weakness (unpatched server). Threat: koi jo us weakness ka use kar sake (ek ransomware gang). Exploit: woh actual code ya technique jo weakness ka use karti hai. Risk: likelihood × impact, yaani threat ke vulnerability exploit karne ka chance aur uska asar."],
+["Fundamentals","Least privilege, defence in depth, zero trust?","Least privilege: sirf utna access do jitna chahiye, aur sirf utne time ke liye. Defence in depth: layered controls taaki ek fail hone pe breach na ho (firewall + EDR + MFA + backups). Zero trust: network location ke basis pe kabhi trust mat karo; har user, device aur request ko lagatar verify karo."],
+["Fundamentals","What are the MFA factors, and is SMS OTP good?","Something you know (password), have (phone, hardware key), are (biometric). Same category ke do factors MFA nahi hote. SMS kuch na hone se better hai, lekin SIM swapping aur phishing ke against weak hai; authenticator apps better hain; FIDO2/passkeys aur hardware keys phishing ko sabse achhe se rokte hain. MFA fatigue (push bombing) attacks bhi mention karo."],
+["Web","What is the OWASP Top 10? Name some.","Web apps ke sabse critical risks ki ek ranked awareness list. Sabse famous 2021 list: Broken Access Control, Cryptographic Failures, Injection, Insecure Design, Security Misconfiguration, Vulnerable and Outdated Components, Identification and Authentication Failures, Software and Data Integrity Failures, Security Logging and Monitoring Failures, SSRF. 2025 update mein Broken Access Control #1 pe hi hai, aur Software Supply Chain Failures aur Mishandling of Exceptional Conditions add hue hain. Top 3 ekdum yaad hone chahiye."],
+["Web","Explain SQL injection and how to prevent it.","User input ko SQL query mein directly jod diya jaata hai, isliye <code>' OR 1=1--</code> jaisa input query ka logic badal deta hai: login bypass, tables dump, kabhi-kabhi commands bhi run. Types: in-band (error/UNION), blind (boolean/time-based), out-of-band. Fix: parameterised queries / prepared statements, ORM, least-privilege DB accounts, aur second layer ke roop mein input validation. Sirf escaping pe depend karna fragile hai."],
+["Web","What is XSS? Types and fixes?","Cross-site scripting: attacker apna JavaScript trusted site pe kisi aur user ke browser mein chalwa deta hai, sessions churata hai ya user ban ke actions karta hai. Stored (DB mein save, sabko hit karta hai), Reflected (crafted link mein), DOM-based (client-side JS unsafe data likhta hai). Fix: context-aware output encoding, frameworks jo auto-escape karein, Content Security Policy, HttpOnly cookies, user data ke saath innerHTML avoid karo."],
+["Web","What is CSRF and how is it prevented? How is it different from XSS?","CSRF logged-in user ke browser se ek unwanted request bhijwa deta hai (jaise email change), kyunki cookies automatically chali jaati hain. Fix: anti-CSRF tokens, SameSite=Lax/Strict cookies, sensitive actions ke liye re-auth. Difference: XSS site ke andar attacker ka code chalata hai; CSRF victim se requests bhijwata hai bina site pe code chalaye. XSS CSRF tokens ko bhi bypass kar sakta hai."],
+["Web","What is SSRF?","Server-Side Request Forgery: attacker server se apni marzi ka URL fetch karwata hai, aur aise internal services tak pahunch jaata hai jahan nahi pahunchna chahiye. Classic cloud example: metadata endpoint <code>169.254.169.254</code> hit karke credentials churana (2019 Capital One breach). Fix: destinations allowlist karo, internal ranges block karo, AWS pe IMDSv2, network segmentation."],
+["Web","What is IDOR?","Insecure Direct Object Reference: request mein ID badalne se (<code>/invoice?id=1001</code> → <code>1002</code>) kisi aur ka data mil jaata hai kyunki server ownership check nahi karta. Yeh broken access control bug hai. Fix: har object access pe server-side authorization check; random IDs sirf guess karna mushkil banate hain."],
+["Web","Same-Origin Policy vs CORS?","SOP: page ki scripts sirf same scheme + host + port ke responses padh sakti hain. CORS woh tareeka hai jisse server headers (jaise <code>Access-Control-Allow-Origin</code>) ke through jaan-boojh ke isse relax karta hai. Misconfig: credentials allowed ke saath koi bhi origin reflect karna malicious sites ko user data padhne deta hai."],
+["Web","What do the Secure, HttpOnly and SameSite cookie flags do?","Secure: sirf HTTPS pe bheja jaata hai. HttpOnly: JavaScript isse padh nahi sakta, jisse XSS se session chori limit hoti hai. SameSite (Strict/Lax/None): cross-site requests pe bhejna control karta hai, CSRF ka main defence. Session cookies mein teeno hone chahiye."],
+["Web","What is a JWT and what goes wrong with them?","JSON Web Token: header.payload.signature, Base64url encoded (encrypted nahi, isliye koi bhi payload padh sakta hai). Common bugs: <code>alg: none</code> accept kar lena, weak HMAC secrets jo brute-force ho sakein, algorithm confusion (RS256 → HS256), koi expiry nahi, koi revocation nahi, payload mein sensitive data."],
+["Systems","Explain Linux permissions: what does chmod 755 mean? What is SUID?","Owner, group, others ke liye rwx; r=4, w=2, x=1. 755 = owner rwx, group r-x, others r-x. SUID program ko uske owner (aksar root) ke roop mein chalata hai, jaise <code>passwd</code>. Galat configured SUID binaries privilege escalation ka classic raasta hain; inhe <code>find / -perm -4000 2&gt;/dev/null</code> se dhoondo."],
+["Systems","Which Linux files and logs matter for security?","<code>/etc/passwd</code> (users, sab padh sakte hain), <code>/etc/shadow</code> (password hashes, sirf root), <code>/etc/sudoers</code>, <code>~/.ssh/authorized_keys</code>, cron jobs. Logs: <code>/var/log/auth.log</code> (Debian/Ubuntu) ya <code>/var/log/secure</code> (RHEL), syslog, <code>journalctl</code>. Commands: <code>ps aux</code>, <code>ss -tulpn</code>, <code>last</code>, <code>who</code>, <code>grep</code>."],
+["Systems","Windows Event IDs worth knowing?","4624 successful logon, 4625 failed logon, 4672 special privileges assigned (admin logon), 4688 naya process create hua, 4720 user account create hua, 4732 local security group mein member add hua, 1102 audit log clear hua (bada red flag), 7045 nayi service install hui. Sysmon aur detailed process aur network events deta hai."],
+["Systems","What is Active Directory? Name common AD attacks.","Microsoft ki directory service: domain mein users, computers aur groups, jinhe Domain Controllers manage karte hain, Kerberos (aur purana NTLM) aur LDAP use karke. Attacks: password spraying, Kerberoasting (service account tickets offline crack karna), AS-REP roasting, Pass-the-Hash, Pass-the-Ticket, Golden Ticket (krbtgt hash se forge kiya hua), DCSync. BloodHound attack paths map karta hai."],
+["Systems","How does Kerberos authentication work?","User login karta hai → client KDC se Ticket Granting Ticket maangta hai (AS-REQ/AS-REP) → client TGT dikha ke service ticket maangta hai (TGS-REQ/TGS-REP) → client service ticket server ko dikhata hai. Passwords network pe nahi jaate; tickets time-limited hote hain, isliye clocks sync mein hone chahiye."],
+["Systems","What is privilege escalation?","Jitne rights diye gaye usse zyada rights hasil karna. Vertical: user → admin/root. Horizontal: user A → user B ka data. Common Linux raaste: SUID binaries, sudo misconfig, writable cron scripts, kernel exploits. Windows: unquoted service paths, weak service permissions, stored credentials, token impersonation."],
+["Blue team","What is a SIEM? Name one.","Security Information and Event Management: bahut saare sources se logs collect karta hai, unhe normalise karta hai, events correlate karke alerts raise karta hai, aur investigation aur compliance reporting mein help karta hai. Examples: Splunk, Microsoft Sentinel, IBM QRadar, Elastic Security, Wazuh (open source). SOAR tools response playbooks automate karte hain."],
+["Blue team","What are the phases of incident response?","NIST SP 800-61: Preparation → Detection and Analysis → Containment, Eradication and Recovery → Post-Incident Activity (lessons learned). SANS 6 steps use karta hai: Preparation, Identification, Containment, Eradication, Recovery, Lessons learned. (NIST ka 2025 revision IR ko CSF 2.0 functions pe map karta hai, lekin interviewers classic 4 phases hi expect karte hain.)"],
+["Blue team","MITRE ATT&CK vs the Cyber Kill Chain?","Kill Chain (Lockheed Martin): 7 linear stages: Recon, Weaponisation, Delivery, Exploitation, Installation, Command and Control, Actions on Objectives. ATT&CK: real attackers ke tactics (why, jaise Persistence) aur techniques (how, jaise T1053 Scheduled Task) ka detailed knowledge base. ATT&CK detections map karne aur coverage gaps dhoondhne ke liye use hota hai."],
+["Blue team","IOC vs IOA?","Indicator of Compromise: saboot ki kuch ho chuka hai (malicious hash, IP, domain). Indicator of Attack: aisa behaviour jo dikhaye ki attack abhi chal raha hai (Office se PowerShell spawn hona, mass file encryption). Attackers ke liye IOCs badalna aasaan hai; behaviours badalna mushkil hai (Pyramid of Pain)."],
+["Blue team","False positive vs false negative: which is worse?","FP: alert aaya lekin kuch bura nahi hua (time waste hota hai, alert fatigue hoti hai). FN: kuch bura hua aur alert nahi aaya (breach miss ho gaya). FN usually zyada dangerous hai, lekin bahut zyada FPs se analysts asli wala miss kar dete hain. Tuning dono ko balance karti hai."],
+["Blue team","How would you analyse a suspicious email?","Headers check karo: asli sender, Return-Path, Received chain, SPF/DKIM/DMARC results. Links pe hover karo (click mat karo), domains mein lookalikes aur reputation check karo (VirusTotal, URLscan). Attachments: hash lookup, sandbox mein detonate karo (Any.Run, Hybrid Analysis). Urgency aur credential requests dekho. Phir: sender/domain block karo, wahi email baaki inboxes mein dhoondh ke hatao, aur check karo kisi ne click toh nahi kiya."],
+["Blue team","SPF, DKIM, DMARC?","SPF: DNS TXT record jo batata hai ki kaunse servers domain ki taraf se mail bhej sakte hain. DKIM: sending server headers ko private key se sign karta hai; public key DNS mein hoti hai. DMARC: policy jo receivers ko batati hai ki SPF/DKIM fail ya align na hone pe kya karein (none / quarantine / reject), saath mein reporting."],
+["Blue team","Antivirus vs EDR?","Traditional AV mainly files ke known signatures match karta hai. EDR (CrowdStrike, Microsoft Defender for Endpoint, SentinelOne) endpoint ka behaviour record karta hai, suspicious activity detect karta hai, aur analysts ko timeline investigate karne aur host ko remotely isolate karne deta hai. XDR isse email, network, cloud tak extend karta hai."],
+["Blue team","Virus vs worm vs trojan vs ransomware vs rootkit?","Virus: files se chipakta hai, failne ke liye user action chahiye. Worm: networks pe khud failta hai (WannaCry). Trojan: legit software ka bhes. Ransomware: data encrypt karta hai, aajkal usually data chura bhi leta hai (double extortion). Rootkit: khud ko aur doosre malware ko OS ke andar gehraai mein chhupata hai. RAT: remote access trojan jo poora control de deta hai."],
+["Offense","What are the phases of a penetration test?","Pre-engagement (scope, rules of engagement, written permission) → Reconnaissance (pehle passive OSINT, phir active) → Scanning and enumeration → Exploitation → Post-exploitation (privilege escalation, lateral movement, impact prove karna) → Reporting (findings, risk rating, fixes) → retest. Hamesha authorisation se shuru karo."],
+["Offense","Nmap: what do -sS, -sV, -O, -p- and -sU do?","<code>-sS</code> SYN (half-open) scan, root hone pe default. <code>-sV</code> service/version detection. <code>-O</code> OS detection. <code>-p-</code> saare 65535 TCP ports. <code>-sU</code> UDP scan. <code>-A</code> aggressive (OS, version, scripts, traceroute). <code>-sC</code> default NSE scripts. <code>-Pn</code> ping skip karo, host ko up maan lo."],
+["Offense","Useful Wireshark filters?","<code>ip.addr == 10.0.0.5</code>, <code>tcp.port == 443</code>, <code>http.request</code>, <code>dns</code>, <code>tcp.flags.syn == 1 &amp;&amp; tcp.flags.ack == 0</code> (SYN scans), <code>tls.handshake.type == 1</code> (Client Hello). Poori conversation padhne ke liye Follow TCP Stream."],
+["Offense","Burp Suite: what are Proxy, Repeater and Intruder?","Proxy: browser ↔ server traffic ko intercept aur edit karta hai. Repeater: ek request ko manual changes ke saath dobara bhejo aur behaviour test karo. Intruder: request ke parts mein payload lists automate karo (fuzzing, brute force). Saath mein Decoder, Comparer, aur Pro mein Scanner."],
+["Offense","Vulnerability scan vs pentest vs red team?","Vuln scan: automated, broad, known issues dhoondhta hai (Nessus, OpenVAS, Qualys). Pentest: insaan scope ke andar exploit karke impact prove karte hain. Red team: goal-based, chupke se real adversary jaisa attack, jo blue team ki detection aur response ko bhi test karta hai."],
+["Offense","CVE vs CWE vs CVSS?","CVE: kisi specific publicly known vulnerability ki ID (CVE-2021-44228 Log4Shell hai). CWE: weakness ki category (CWE-79 XSS hai). CVSS: 0–10 severity score (Critical 9.0+ hota hai). CVSS ke saath CISA ki KEV list ya EPSS dekho taaki pata chale kya actually exploit ho raha hai."],
+["Offense","Black box vs white box vs grey box testing?","Black box: tester ko kuch nahi pata, bahar ke attacker ki tarah. White box: source, architecture, credentials sab ka full access. Grey box: thodi knowledge, jaise ek normal user account. Grey box realism aur depth ka sabse common balance hai."],
+["Offense","Reverse shell vs bind shell?","Bind shell: target ek listening port kholta hai aur attacker andar connect karta hai (aksar inbound firewall rules isse block kar dete hain). Reverse shell: target bahar attacker ke listener se connect karta hai (egress aksar allowed hota hai, isliye yeh zyada baar kaam karta hai). Defence: egress filtering, web servers se spawn hue shells pe EDR alerts."],
+["Scenarios","A user clicked a phishing link and entered their password. What do you do?","Contain: unka password reset karo, active sessions/tokens revoke karo, check karo MFA badla toh nahi gaya. Investigate: naye IPs/locations se logins ke liye sign-in logs, mailbox rules (forwarding classic hai), link ne kya kiya, koi file download hui ya nahi (EDR check karo). Scope: kya doosron ko bhi same email mila? Use purge karo. Domain block karo. Phir report karo, aur user ko supportive training do, blame nahi."],
+["Scenarios","One machine shows ransomware notes. What do you do first?","Use network se isolate karo (EDR isolate ya cable nikaal do) lekin power off mat karo, kyunki memory mein evidence hota hai. IR plan ke hisaab se escalate karo. Strain aur patient zero identify karo, lateral movement aur baaki infected hosts check karo, data exfiltrate hua ya nahi check karo. Eradication ke baad clean, offline backups se restore karo. Management, legal aur law enforcement ke bina pay mat karo. India mein CERT-In ko 6 hours ke andar report karo."],
+["Scenarios","SIEM shows 500 failed logins on one account, then a success. Walk through it.","Lagta hai brute force ya password spraying successful ho gaya. Check karo: source IPs aur geolocation, time pattern, kya bahut saare accounts target hue (spraying), login ke baad account ne kya kiya. Respond: account disable ya reset karo, sessions kill karo, IPs block karo, MFA aur lockout policy enforce karo, persistence hunt karo."],
+["Scenarios","How would you secure a new Linux web server?","Patch karo aur updated rakho; unused services aur packages hatao; sirf SSH keys, root login nahi, shayad non-default port aur fail2ban; host firewall jo sirf 80/443 aur admin IPs se SSH allow kare; app ko non-root user se chalao; strong TLS config ke saath HTTPS; WAF; centralised logging aur monitoring; backups; least-privilege DB credentials; regular vuln scans."],
+["Scenarios","You find a vulnerability on a company's website by accident. What do you do?","Testing rok do; issue prove karne se zyada data access ya download mat karo. security.txt, bug bounty ya vulnerability disclosure programme dhoondo aur clear steps ke saath privately report karo. Kisi bhi disclosure se pehle unhe fix karne ka reasonable time do. Isse ethics dikhte hain, jo interviewers jaan-boojh ke test karte hain."],
+["Scenarios","Tell me about your home lab.","Interviewers ko yeh bahut pasand hai. Example: VirtualBox/VMware mein Kali, ek vulnerable target (Metasploitable, DVWA), ek Windows VM, shayad ek chhota AD domain, aur logs collect karne ke liye Wazuh ya Splunk Free. Ek cheez batao jis pe tumne attack kiya aur phir logs mein detect kiya: woh ek sentence offence aur defence dono cover kar deta hai."],
+["GRC","What are the NIST CSF 2.0 functions?","Govern (2.0 mein add hua, 2024), Identify, Protect, Detect, Respond, Recover. Koi bhi \"security programme kaise banaoge\" wala answer structure karne ke liye badhiya hai."],
+["GRC","What is ISO 27001?","Information Security Management System (ISMS) ka international standard: risk assessment, policies aur controls (Annex A, 2022 version mein 93 controls), aur continual improvement. Organisations external auditors se certified hoti hain. SOC 2 US-style audit report hai jo aksar SaaS companies se maangi jaati hai."],
+["GRC","How do you treat a risk?","Mitigate (controls add karo), Transfer (insurance, outsourcing), Accept (documented sign-off, jab control ka cost impact se zyada ho), Avoid (risky activity band karo). Risk = likelihood × impact; controls ke baad jo bachta hai woh residual risk hai."],
+["GRC","Which Indian cyber rules should you know?","CERT-In ki 2022 directions: listed cyber incidents 6 hours ke andar report karo aur logs 180 days tak rakho. Digital Personal Data Protection (DPDP) Act 2023 personal data ko govern karta hai, iske Rules 2025 mein notify hue. IT Act 2000 cyber offences cover karta hai. GDPR DPDP ka EU equivalent hai, aksar compare hota hai."],
+["GRC","Policy vs standard vs procedure vs guideline?","Policy: management ka high-level intent (\"saara data protect hona chahiye\"). Standard: mandatory specific requirement (\"data at rest ke liye AES-256\"). Procedure: step-by-step how-to. Guideline: recommended, mandatory nahi."]
+];
+const D=[...new Set(C.map(c=>c[0]))];
+const K='cyprep-v1';
+let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+let f='All',order=[],i=0;
+const $=id=>document.getElementById(id);
+const build=()=>{order=C.map((c,n)=>n).filter(n=>f==='All'||C[n][0]===f);order.sort((a,b)=>(S[a]==='y')-(S[b]==='y'));i=0};
+const show=()=>{const n=order[i],c=C[n];$('dom').textContent=c[0]+(S[n]==='y'?' · aata hai':S[n]==='n'?' · revise karna hai':'');$('pos').textContent=(i+1)+' of '+order.length;$('q').textContent=c[1];$('a').innerHTML=c[2];$('a').hidden=true;$('show').hidden=false;$('yes').hidden=$('no').hidden=true};
+const reveal=()=>{$('a').hidden=false;$('show').hidden=true;$('yes').hidden=$('no').hidden=false;$('yes').focus()};
+const next=()=>{i=(i+1)%order.length;show()};
+const mark=v=>{S[order[i]]=v;save();stats();next()};
+const stats=()=>{const y=Object.values(S).filter(v=>v==='y').length;$('pct').textContent=Math.round(y/C.length*100)+'%';$('tot').textContent=y+' of '+C.length+' cards aate hain';
+$('bars').innerHTML=D.map(d=>{const ids=C.map((c,n)=>c[0]===d?n:-1).filter(n=>n>=0),t=ids.length,k=ids.filter(n=>S[n]==='y').length,r=ids.filter(n=>S[n]==='n').length;return `<div class="row"><span>${d}</span><span class="num">${k}/${t}</span><div class="bar"><i style="width:${k/t*100}%"></i><b style="width:${r/t*100}%"></b></div></div>`}).join('')};
+$('chips').innerHTML=['All',...D].map(d=>`<button class="chip" aria-pressed="${d===f}">${d}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;f=b.textContent;for(const x of $('chips').children)x.setAttribute('aria-pressed',x===b);build();show()});
+$('show').onclick=reveal;$('yes').onclick=()=>mark('y');$('no').onclick=()=>mark('n');$('skip').onclick=next;
+$('shuf').onclick=()=>{for(let j=order.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[order[j],order[r]]=[order[r],order[j]]}i=0;show()};
+$('reset').onclick=()=>{if($('reset').dataset.c){S={};save();stats();build();show();$('reset').textContent='Progress reset karo';delete $('reset').dataset.c}else{$('reset').dataset.c=1;$('reset').textContent='Pakka? Reset ke liye dobara tap karo'}};
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea')||e.metaKey||e.ctrlKey)return;const k=e.key.toLowerCase();
+if(k===' '&&$('a').hidden&&!e.target.matches('button,a,summary')){e.preventDefault();reveal()}else if(k==='k'&&!$('a').hidden)mark('y');else if(k==='r'&&!$('a').hidden)mark('n');else if(k==='arrowright')next()});
+$('list').innerHTML=D.map(d=>`<details><summary>${d} (${C.filter(c=>c[0]===d).length})</summary><dl class="ref">${C.filter(c=>c[0]===d).map(c=>`<dt>${c[1].replace(/&/g,'&amp;').replace(/</g,'&lt;')}</dt><dd>${c[2]}</dd>`).join('')}</dl></details>`).join('');
+const L=['Job description dobara padho; 5 keywords list karo aur har ek ko kisi card ya story se match karo','Company research karo: products, sector, koi recent security news','Resume khula rakho: usme likhe har tool aur project ko explain karne ke liye ready raho','Teen STAR stories likh ke ready','Interviewer ke liye do questions choose kar liye','Camera, mic, internet aur meeting link test karo (agar online hai)','Paani, notebook aur pen ready','5 minute pehle join karo; notifications band karo','Baad mein: usi din ek chhota thank-you email bhejo'];
+const CK='cyprep-check';let CS={};try{CS=JSON.parse(localStorage.getItem(CK))||{}}catch(e){}
+$('check').innerHTML=L.map((t,n)=>`<li><label><input type="checkbox" id="ck${n}" ${CS[n]?'checked':''}><span>${t}</span></label></li>`).join('');
+$('check').addEventListener('change',e=>{CS[e.target.id.slice(2)]=e.target.checked;try{localStorage.setItem(CK,JSON.stringify(CS))}catch(x){}});
+build();show();stats();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cybersec Internship Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study kit, calm and exact
+   IDEA a deck of revision cards plus a printed week planner
+   PICTURE the live flashcard, large, with domain progress bars beside it
+   COLOUR pale pink ground, ink, teal for known, claret for review
+   TYPE Libre Franklin 800 + Libre Franklin
+   LAYOUT laptop: card left 2/3, progress right 1/3; phone: title, card, progress */
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f3e9e4);--mute:light-dark(#5e534f,#b7a9a2);--card:light-dark(#fff,#2a201c);--line:light-dark(#e8c9c0,#3d302b);--teal:light-dark(#0d7680,#3fb3bd);--claret:light-dark(#990f3d,#e0507f);--soft:light-dark(#fff3ef,#241b18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 10px;text-wrap:balance}
+h2{font-size:30px;line-height:1.1;letter-spacing:-.02em;font-weight:800;margin:0 0 14px;text-wrap:balance}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:17px;color:var(--mute)}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--line);background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:999px;font-weight:600;font-size:14px}
+nav a:hover,nav a:focus-visible{background:var(--card)}
+.top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;margin-top:22px}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.chip{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{background:var(--card);border-radius:14px;padding:clamp(20px,3vw,36px);min-height:380px;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line),0 10px 0 -4px var(--soft),0 11px 0 -4px var(--line),0 20px 0 -8px var(--soft),0 21px 0 -8px var(--line)}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute);margin-bottom:14px;flex-wrap:wrap}
+.tag{font-weight:600;color:var(--teal)}
+.q{font-size:clamp(22px,2.6vw,30px);line-height:1.2;font-weight:800;letter-spacing:-.01em;margin:0 0 16px;text-wrap:balance}
+.a{border-top:2px solid var(--line);padding-top:14px;font-size:16px}
+.a[hidden]{display:none}
+.a ul{margin:6px 0 0;padding-left:20px}.a li{margin:3px 0}
+.a code,code{font-size:14px;background:var(--soft);padding:3px 8px;border-radius:4px;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:18px}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--soft);font-weight:600}
+.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.ok{background:var(--teal);color:#fff;border-color:var(--teal)}
+.btn.no{background:var(--claret);color:#fff;border-color:var(--claret)}
+.keys{font-size:13px;color:var(--mute);margin-top:12px}
+.side{background:var(--card);border-radius:14px;padding:20px}
+.big{font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1;letter-spacing:-.03em}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin:10px 0;font-size:14px}
+.bar{grid-column:1/-1;height:8px;background:var(--soft);border-radius:4px;overflow:hidden;display:flex}
+.bar i{background:var(--teal);display:block}.bar b{background:var(--claret);display:block}
+.num{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mute)}
+.legend{font-size:13px;color:var(--mute);display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:var(--teal)}
+.legend span.r::before{background:var(--claret)}
+.plain{background:var(--card)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.box{background:var(--soft);border-radius:12px;padding:18px}
+.days{list-style:none;margin:0;padding:0}
+.days li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.days .d{font-weight:800;font-size:22px;line-height:1.1}
+.days .d small{display:block;font-size:13px;font-weight:600;color:var(--mute)}
+ul.tight{padding-left:20px;margin:6px 0}ul.tight li{margin:4px 0}
+.check{list-style:none;padding:0;margin:0}
+.check li{border-top:1px solid var(--line)}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer}
+.check input{width:22px;height:22px;flex:none;accent-color:var(--teal);margin-top:2px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:14px 0;font-weight:800;font-size:18px}
+.ref dt{font-weight:600;margin-top:12px}.ref dd{margin:4px 0 0;color:var(--ink)}
+.ref dd ul{margin:4px 0;padding-left:20px}
+.small{font-size:13px;color:var(--mute)}
+a{color:var(--teal)}
+@media(prefers-reduced-motion:no-preference){.a:not([hidden]){animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+@media(max-width:600px){.days li{grid-template-columns:minmax(0,1fr);gap:4px}}
+.lang{display:inline-block;margin-bottom:14px;font-weight:600;padding:8px 0;min-height:44px}</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:20px">
+<div class="wrap">
+<a class="lang" href="./" lang="hi-Latn">Hinglish mein padho</a>
+<h1>Cybersecurity internship interview prep</h1>
+<p class="lede">Drill the cards until every domain bar is teal, follow the 7-day plan, and walk in with stories and questions ready. Your progress saves in this browser.</p>
+<div class="top">
+<div>
+<div class="chips" id="chips" role="group" aria-label="Filter by topic"></div>
+<article class="card" aria-live="polite">
+<div class="meta"><span class="tag" id="dom"></span><span id="pos"></span></div>
+<p class="q" id="q"></p>
+<div class="a" id="a" hidden></div>
+<div class="acts">
+<button class="btn main" id="show">Show answer</button>
+<button class="btn ok" id="yes" hidden>I knew it</button>
+<button class="btn no" id="no" hidden>Review again</button>
+<button class="btn" id="skip">Next</button>
+<button class="btn" id="shuf">Shuffle</button>
+</div>
+<p class="keys">Keys: Space shows the answer, K = knew it, R = review again, → next.</p>
+</article>
+</div>
+<aside class="side" aria-label="Progress">
+<div class="big" id="pct">0%</div>
+<p class="small" id="tot" style="margin-top:6px"></p>
+<div id="bars"></div>
+<div class="legend"><span>Knew it</span><span class="r">Review again</span></div>
+<button class="btn" id="reset" style="margin-top:16px;width:100%">Reset progress</button>
+</aside>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections"><a href="#plan">7-day plan</a><a href="#stories">Your stories</a><a href="#scenarios">How to answer</a><a href="#ask">Questions to ask</a><a href="#day">Day-of checklist</a><a href="#ref">All answers</a><a href="#res">Practice sites</a></nav>
+
+<section class="band plain" id="plan">
+<div class="wrap">
+<h2>Seven days, one hour a day is enough</h2>
+<p>Each day: 30 minutes on that day's cards, 20 minutes hands-on, 10 minutes saying answers out loud. Interviewers grade how you think, so practise talking.</p>
+<ol class="days">
+<li><div class="d">Day 1<small>Networking</small></div><div>OSI and TCP/IP, handshake, ports, DNS, "what happens when you type a URL". Hands-on: open Wireshark, load a website, find the DNS query, the TCP handshake and the TLS Client Hello.</div></li>
+<li><div class="d">Day 2<small>Fundamentals</small></div><div>CIA, AuthN vs AuthZ, hashing vs encryption vs encoding, TLS, PKI, signatures. Hands-on: hash a file with <code>sha256sum</code>, inspect a site's certificate chain in the browser.</div></li>
+<li><div class="d">Day 3<small>Web security</small></div><div>OWASP Top 10, SQLi, XSS, CSRF, SSRF, IDOR, cookies, JWT. Hands-on: do 3 PortSwigger Web Security Academy labs (one SQLi, one XSS, one access control).</div></li>
+<li><div class="d">Day 4<small>Systems</small></div><div>Linux permissions and logs, Windows event IDs, Active Directory and Kerberos. Hands-on: TryHackMe "Linux Fundamentals" or "Active Directory Basics".</div></li>
+<li><div class="d">Day 5<small>Blue team</small></div><div>SIEM, incident response, MITRE ATT&amp;CK, phishing analysis, SPF/DKIM/DMARC. Hands-on: read the headers of a real spam email in your inbox and check SPF/DKIM results.</div></li>
+<li><div class="d">Day 6<small>Offense and GRC</small></div><div>Pentest phases, Nmap, Burp, CVE/CVSS, NIST CSF, risk, Indian rules (CERT-In, DPDP). Hands-on: <code>nmap -sV</code> against <code>scanme.nmap.org</code> (Nmap allows this) or your own VM.</div></li>
+<li><div class="d">Day 7<small>Mock interview</small></div><div>Have a friend ask 15 random cards on "All" plus 3 scenarios. Polish your 3 stories, research the company (its products, recent breaches in its sector, its job description keywords), and prepare questions.</div></li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="stories">
+<div class="wrap">
+<h2>Prepare three stories, not thirty answers</h2>
+<div class="grid2">
+<div class="box"><h3>Tell me about yourself (60 seconds)</h3><p>Present: what you study and the security area you like. Past: one project or lab that proves it. Future: why this internship is the next step. End there; let them ask.</p></div>
+<div class="box"><h3>A project you are proud of</h3><p>Use STAR: Situation, Task, Action, Result. Name the tools, what broke, how you debugged it, and one number (hosts scanned, vulns found, time saved). If you have none, do one TryHackMe or HackTheBox box this week and write it up.</p></div>
+<div class="box"><h3>A failure or a hard problem</h3><p>Pick something real and small. Spend most of the time on what you changed afterwards. Never blame a teammate.</p></div>
+<div class="box"><h3>Why cybersecurity? How do you stay updated?</h3><p>One honest origin moment. Then concrete sources you actually read: The Hacker News, BleepingComputer, Krebs on Security, SANS Internet Storm Center, the Darknet Diaries podcast. Be ready to discuss one recent incident you read about.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band plain" id="scenarios">
+<div class="wrap">
+<h2>For "what would you do" questions, think out loud in this order</h2>
+<div class="grid2">
+<div><ul class="tight">
+<li><b>Clarify:</b> ask one or two questions (what systems, what alert, what do we already know).</li>
+<li><b>Contain first:</b> stop the spread before investigating deeply, and preserve evidence (don't wipe the machine).</li>
+<li><b>Investigate:</b> which logs, which tools, what you'd look for.</li>
+<li><b>Fix and recover:</b> remove the cause, restore, verify.</li>
+<li><b>Learn:</b> report, escalate, improve detection.</li>
+</ul></div>
+<div class="box"><h3>Saying "I don't know"</h3><p>Say it plainly, then reason: "I haven't used that, but I'd expect it works like X because Y, and I'd check Z." Interviewers for interns reward reasoning and honesty far more than bluffing, which they always spot.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="ask">
+<div class="wrap">
+<h2>Ask them two or three of these</h2>
+<div class="grid2">
+<ul class="tight">
+<li>What would a typical week look like for an intern on this team?</li>
+<li>What does success look like by the end of the internship?</li>
+<li>Which tools does the team use day to day (SIEM, EDR, scanners)?</li>
+</ul>
+<ul class="tight">
+<li>What's a recent security challenge the team solved that you're proud of?</li>
+<li>How does the team learn: certifications, labs, CTFs, mentoring?</li>
+<li>Have past interns moved into full-time roles here?</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="band plain" id="day">
+<div class="wrap">
+<h2>Day-before and day-of checklist</h2>
+<ul class="check" id="check"></ul>
+</div>
+</section>
+
+<section class="band" id="ref">
+<div class="wrap">
+<h2>Every card, by topic</h2>
+<p>For reading on the bus. Same content as the deck above.</p>
+<div id="list"></div>
+</div>
+</section>
+
+<section class="band plain" id="res">
+<div class="wrap">
+<h2>Where to practise</h2>
+<div class="grid2">
+<ul class="tight">
+<li><a href="https://portswigger.net/web-security">PortSwigger Web Security Academy</a>: free web labs, best for OWASP topics.</li>
+<li><a href="https://tryhackme.com">TryHackMe</a>: guided rooms; "Pre Security" and "SOC Level 1" paths.</li>
+<li><a href="https://www.hackthebox.com">Hack The Box</a>: harder machines, good project stories.</li>
+</ul>
+<ul class="tight">
+<li><a href="https://picoctf.org">picoCTF</a>: beginner CTF puzzles.</li>
+<li><a href="https://attack.mitre.org">MITRE ATT&amp;CK</a>: browse 5 techniques you can explain.</li>
+<li><a href="https://owasp.org/Top10/">OWASP Top 10</a>: read the summary of each category.</li>
+</ul>
+</div>
+<p class="small" style="margin-top:20px">Only ever scan or attack systems you own or have written permission to test. Saying this in the interview also scores points.</p>
+</div>
+</section>
+
+<script>
+{
+const C=[
+// Networking
+["Networking","Name the OSI layers with an example of each.","<ul><li>7 Application: HTTP, DNS, SMTP</li><li>6 Presentation: encoding, compression, encryption formats</li><li>5 Session: setting up and tearing down sessions</li><li>4 Transport: TCP, UDP, ports</li><li>3 Network: IP, ICMP, routers</li><li>2 Data link: Ethernet, MAC addresses, switches, ARP</li><li>1 Physical: cables, radio</li></ul>Mnemonic (7→1): All People Seem To Need Data Processing. The TCP/IP model merges these into 4 layers: Application, Transport, Internet, Link."],
+["Networking","TCP vs UDP?","TCP is connection-oriented: handshake, ordered, retransmits lost packets, flow control (web, SSH, email). UDP is connectionless: no guarantees, lower overhead, faster (DNS queries, VoIP, video, games). Security angle: UDP's lack of handshake makes source spoofing and amplification attacks easier."],
+["Networking","Explain the TCP three-way handshake. What is a SYN flood?","Client sends SYN → server replies SYN-ACK → client sends ACK, connection open. A SYN flood sends many SYNs (often spoofed) and never completes them, filling the server's half-open connection table. Defences: SYN cookies, rate limiting, upstream DDoS protection."],
+["Networking","Common ports you should know?","20/21 FTP, 22 SSH, 23 Telnet, 25 SMTP, 53 DNS, 80 HTTP, 88 Kerberos, 110 POP3, 143 IMAP, 389 LDAP (636 LDAPS), 443 HTTPS, 445 SMB, 1433 MSSQL, 3306 MySQL, 3389 RDP, 5432 PostgreSQL. Bonus: 445 and 3389 exposed to the internet are classic red flags."],
+["Networking","What happens when you type google.com into a browser and press Enter?","<ul><li>Browser checks its cache, then the OS resolver, then the DNS server (recursive lookup: root → .com → google's nameserver) to get an IP.</li><li>TCP handshake to port 443.</li><li>TLS handshake: certificate checked against trusted CAs, session keys agreed.</li><li>HTTP GET request sent; server responds (maybe redirects, sets cookies).</li><li>Browser parses HTML, fetches CSS/JS/images, renders.</li></ul>Mention ARP to reach the gateway and NAT at the router for extra depth."],
+["Networking","Main DNS record types, and attacks on DNS?","Records: A (IPv4), AAAA (IPv6), CNAME (alias), MX (mail), TXT (SPF/DKIM/verification), NS (nameservers), PTR (reverse). Attacks: cache poisoning/spoofing (fake answers), DNS tunnelling (data hidden in queries to exfiltrate), amplification DDoS, domain hijacking, typosquatting. DNSSEC signs records to stop spoofing."],
+["Networking","What is ARP, and what is ARP spoofing?","ARP maps an IP to a MAC address on a local network. It has no authentication, so an attacker can send fake ARP replies claiming to be the gateway and become a man-in-the-middle. Defences: dynamic ARP inspection on switches, static entries for critical hosts, encrypted protocols so intercepted traffic is useless."],
+["Networking","What are the private IP ranges? What does NAT do?","10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 (plus 127.0.0.0/8 loopback, 169.254.0.0/16 link-local). NAT lets many private hosts share one public IP by rewriting addresses at the router. It hides internal addresses but is not a firewall on its own."],
+["Networking","How many usable hosts in a /24? A /26?","/24 = 256 addresses, 254 usable (minus network and broadcast). /26 = 64 addresses, 62 usable. Formula: 2^(32 − prefix) − 2."],
+["Networking","Firewall vs IDS vs IPS vs WAF?","Firewall allows/blocks traffic by rules (stateless checks each packet; stateful tracks connections). IDS detects and alerts, sits out of line. IPS sits inline and can block. WAF inspects HTTP to block web attacks like SQLi and XSS. Detection can be signature-based (known patterns) or anomaly-based (deviation from normal)."],
+["Networking","What does a VPN do? IPsec vs SSL/TLS VPN?","A VPN creates an encrypted tunnel so traffic over an untrusted network is private and the user appears to be on the remote network. IPsec works at layer 3 (often site-to-site). SSL/TLS VPNs work over 443 and are common for remote users. A VPN hides traffic from the local network, not from the VPN provider."],
+// Fundamentals & crypto
+["Fundamentals","Explain the CIA triad with an example of an attack on each.","Confidentiality: only authorised people see data (attack: data breach, sniffing). Integrity: data isn't altered undetected (attack: tampering, MITM changing a transaction). Availability: systems are up when needed (attack: DDoS, ransomware). Some add Authenticity and Non-repudiation."],
+["Fundamentals","Authentication vs authorization?","Authentication: proving who you are (password, OTP, fingerprint). Authorization: what you're allowed to do once known (roles, permissions). AAA adds Accounting: logging what you did. Order: authenticate, then authorize."],
+["Fundamentals","Encoding vs hashing vs encryption?","Encoding (Base64, URL encoding) changes format for transport; anyone can reverse it, no key, not security. Hashing (SHA-256) is one-way and fixed length; used for integrity and password storage. Encryption (AES, RSA) is reversible with a key; used for confidentiality."],
+["Fundamentals","Symmetric vs asymmetric encryption?","Symmetric: one shared key, fast (AES, ChaCha20); problem is sharing the key safely. Asymmetric: public/private key pair, slower (RSA, ECC); solves key exchange and enables signatures. Real systems are hybrid: asymmetric to agree a key, then symmetric for the data (that's TLS)."],
+["Fundamentals","How should passwords be stored?","Never plaintext, never reversible encryption. Use a slow, salted password hash: Argon2, bcrypt or scrypt (PBKDF2 if required). A unique salt per user defeats rainbow tables and makes identical passwords hash differently. MD5/SHA-1 or even plain SHA-256 are too fast, so GPUs brute-force them."],
+["Fundamentals","Walk through a TLS handshake.","TLS 1.3 roughly: Client Hello (supported ciphers, key share) → Server Hello (chosen cipher, its key share) + certificate + signature proving it holds the private key → client verifies the certificate chain up to a trusted CA and the hostname → both derive the same session keys via (EC)DHE → encrypted symmetric traffic. Ephemeral keys give forward secrecy: stealing the server key later doesn't decrypt old sessions."],
+["Fundamentals","How does a digital signature work?","Sender hashes the message and signs the hash with their private key. Receiver verifies with the sender's public key and compares hashes. Gives integrity, authenticity and non-repudiation. (Encrypt with the receiver's public key for secrecy; sign with your own private key for proof.)"],
+["Fundamentals","What is PKI / a certificate authority?","Public Key Infrastructure binds public keys to identities. A CA signs certificates (X.509) saying this key belongs to this domain. Browsers trust root CAs, which sign intermediates, which sign site certificates: the chain of trust. Revocation via CRL or OCSP."],
+["Fundamentals","Vulnerability vs threat vs risk vs exploit?","Vulnerability: a weakness (unpatched server). Threat: something that could use it (a ransomware gang). Exploit: the actual code or technique that uses the weakness. Risk: likelihood × impact of the threat exploiting the vulnerability."],
+["Fundamentals","Least privilege, defence in depth, zero trust?","Least privilege: give only the access needed, for only as long as needed. Defence in depth: layered controls so one failure isn't a breach (firewall + EDR + MFA + backups). Zero trust: never trust by network location; verify every user, device and request continuously."],
+["Fundamentals","What are the MFA factors, and is SMS OTP good?","Something you know (password), have (phone, hardware key), are (biometric). Two from the same category isn't MFA. SMS is better than nothing but weak to SIM swapping and phishing; authenticator apps are better; FIDO2/passkeys and hardware keys resist phishing best. Mention MFA fatigue (push bombing) attacks."],
+// Web
+["Web","What is the OWASP Top 10? Name some.","A ranked awareness list of the most critical web app risks. The widely known 2021 list: Broken Access Control, Cryptographic Failures, Injection, Insecure Design, Security Misconfiguration, Vulnerable and Outdated Components, Identification and Authentication Failures, Software and Data Integrity Failures, Security Logging and Monitoring Failures, SSRF. The 2025 update keeps Broken Access Control at #1 and adds Software Supply Chain Failures and Mishandling of Exceptional Conditions. Know the top 3 cold."],
+["Web","Explain SQL injection and how to prevent it.","User input gets concatenated into a SQL query, so input like <code>' OR 1=1--</code> changes the query's logic: bypass logins, dump tables, sometimes run commands. Types: in-band (error/UNION), blind (boolean/time-based), out-of-band. Fix: parameterised queries / prepared statements, ORM, least-privilege DB accounts, input validation as a second layer. Escaping alone is fragile."],
+["Web","What is XSS? Types and fixes?","Cross-site scripting: attacker gets their JavaScript to run in another user's browser on the trusted site, stealing sessions or acting as the user. Stored (saved in DB, hits everyone), Reflected (in a crafted link), DOM-based (client-side JS writes unsafe data). Fix: context-aware output encoding, frameworks that auto-escape, Content Security Policy, HttpOnly cookies, avoid innerHTML with user data."],
+["Web","What is CSRF and how is it prevented? How is it different from XSS?","CSRF tricks a logged-in user's browser into sending an unwanted request (e.g. change email) because cookies are sent automatically. Fix: anti-CSRF tokens, SameSite=Lax/Strict cookies, re-auth for sensitive actions. Difference: XSS runs attacker code inside the site; CSRF makes the victim send requests without running code on the site. XSS can defeat CSRF tokens."],
+["Web","What is SSRF?","Server-Side Request Forgery: the attacker makes the server fetch a URL of their choice, reaching internal services it shouldn't. Classic cloud example: hitting the metadata endpoint <code>169.254.169.254</code> to steal credentials (the 2019 Capital One breach). Fix: allowlist destinations, block internal ranges, IMDSv2 on AWS, network segmentation."],
+["Web","What is IDOR?","Insecure Direct Object Reference: changing an ID in a request (<code>/invoice?id=1001</code> → <code>1002</code>) gives access to someone else's data because the server doesn't check ownership. It's a broken access control bug. Fix: server-side authorization check on every object access; random IDs only make guessing harder."],
+["Web","Same-Origin Policy vs CORS?","SOP: a page's scripts can only read responses from the same scheme + host + port. CORS is how a server deliberately relaxes that with headers like <code>Access-Control-Allow-Origin</code>. Misconfig: reflecting any origin with credentials allowed lets malicious sites read user data."],
+["Web","What do the Secure, HttpOnly and SameSite cookie flags do?","Secure: only sent over HTTPS. HttpOnly: JavaScript can't read it, limiting XSS session theft. SameSite (Strict/Lax/None): controls sending on cross-site requests, main CSRF defence. Session cookies should have all three."],
+["Web","What is a JWT and what goes wrong with them?","JSON Web Token: header.payload.signature, Base64url encoded (not encrypted, so anyone can read the payload). Common bugs: accepting <code>alg: none</code>, weak HMAC secrets that can be brute-forced, algorithm confusion (RS256 → HS256), no expiry, no revocation, sensitive data in the payload."],
+// Systems
+["Systems","Explain Linux permissions: what does chmod 755 mean? What is SUID?","rwx for owner, group, others; r=4, w=2, x=1. 755 = owner rwx, group r-x, others r-x. SUID makes a program run as its owner (often root), e.g. <code>passwd</code>. Misconfigured SUID binaries are a classic privilege escalation path; find them with <code>find / -perm -4000 2&gt;/dev/null</code>."],
+["Systems","Which Linux files and logs matter for security?","<code>/etc/passwd</code> (users, readable by all), <code>/etc/shadow</code> (password hashes, root only), <code>/etc/sudoers</code>, <code>~/.ssh/authorized_keys</code>, cron jobs. Logs: <code>/var/log/auth.log</code> (Debian/Ubuntu) or <code>/var/log/secure</code> (RHEL), syslog, <code>journalctl</code>. Commands: <code>ps aux</code>, <code>ss -tulpn</code>, <code>last</code>, <code>who</code>, <code>grep</code>."],
+["Systems","Windows Event IDs worth knowing?","4624 successful logon, 4625 failed logon, 4672 special privileges assigned (admin logon), 4688 new process created, 4720 user account created, 4732 member added to a local security group, 1102 audit log cleared (big red flag), 7045 new service installed. Sysmon adds richer process and network events."],
+["Systems","What is Active Directory? Name common AD attacks.","Microsoft's directory service: users, computers and groups in a domain, managed by Domain Controllers, using Kerberos (and legacy NTLM) and LDAP. Attacks: password spraying, Kerberoasting (crack service account tickets offline), AS-REP roasting, Pass-the-Hash, Pass-the-Ticket, Golden Ticket (forged with the krbtgt hash), DCSync. BloodHound maps attack paths."],
+["Systems","How does Kerberos authentication work?","User logs in → client asks the KDC for a Ticket Granting Ticket (AS-REQ/AS-REP) → client presents the TGT to request a service ticket (TGS-REQ/TGS-REP) → client presents the service ticket to the server. Passwords aren't sent over the network; tickets are time-limited, so clocks must be in sync."],
+["Systems","What is privilege escalation?","Gaining higher rights than you were given. Vertical: user → admin/root. Horizontal: user A → user B's data. Common Linux paths: SUID binaries, sudo misconfig, writable cron scripts, kernel exploits. Windows: unquoted service paths, weak service permissions, stored credentials, token impersonation."],
+// Blue team
+["Blue team","What is a SIEM? Name one.","Security Information and Event Management: collects logs from many sources, normalises them, correlates events and raises alerts, and supports investigation and compliance reporting. Examples: Splunk, Microsoft Sentinel, IBM QRadar, Elastic Security, Wazuh (open source). SOAR tools automate the response playbooks."],
+["Blue team","What are the phases of incident response?","NIST SP 800-61: Preparation → Detection and Analysis → Containment, Eradication and Recovery → Post-Incident Activity (lessons learned). SANS uses 6 steps: Preparation, Identification, Containment, Eradication, Recovery, Lessons learned. (NIST's 2025 revision maps IR onto the CSF 2.0 functions, but the classic four phases are what interviewers expect.)"],
+["Blue team","MITRE ATT&CK vs the Cyber Kill Chain?","Kill Chain (Lockheed Martin): 7 linear stages: Recon, Weaponisation, Delivery, Exploitation, Installation, Command and Control, Actions on Objectives. ATT&CK: a detailed knowledge base of real attacker tactics (the why, e.g. Persistence) and techniques (the how, e.g. T1053 Scheduled Task). ATT&CK is used to map detections and find coverage gaps."],
+["Blue team","IOC vs IOA?","Indicator of Compromise: evidence something already happened (malicious hash, IP, domain). Indicator of Attack: behaviour showing an attack in progress (Office spawning PowerShell, mass file encryption). IOCs are easy to change for attackers; behaviours are harder (the Pyramid of Pain)."],
+["Blue team","False positive vs false negative: which is worse?","FP: alert fires but nothing bad happened (wastes time, causes alert fatigue). FN: something bad happened and no alert (missed breach). FN is usually more dangerous, but too many FPs make analysts miss the real one. Tuning balances them."],
+["Blue team","How would you analyse a suspicious email?","Check headers: real sender, Return-Path, Received chain, SPF/DKIM/DMARC results. Hover links (don't click), check domains for lookalikes and reputation (VirusTotal, URLscan). Attachments: hash lookup, detonate in a sandbox (Any.Run, Hybrid Analysis). Look for urgency and credential requests. Then: block sender/domain, search for and pull the same email from other inboxes, check whether anyone clicked."],
+["Blue team","SPF, DKIM, DMARC?","SPF: DNS TXT record listing servers allowed to send for a domain. DKIM: the sending server signs headers with a private key; the public key is in DNS. DMARC: policy telling receivers what to do if SPF/DKIM fail and align (none / quarantine / reject), plus reporting."],
+["Blue team","Antivirus vs EDR?","Traditional AV mainly matches known signatures on files. EDR (CrowdStrike, Microsoft Defender for Endpoint, SentinelOne) records endpoint behaviour, detects suspicious activity, lets analysts investigate a timeline and isolate a host remotely. XDR extends that across email, network, cloud."],
+["Blue team","Virus vs worm vs trojan vs ransomware vs rootkit?","Virus: attaches to files, needs user action to spread. Worm: self-propagates over networks (WannaCry). Trojan: disguised as legitimate software. Ransomware: encrypts data, now usually also steals it (double extortion). Rootkit: hides itself and other malware deep in the OS. RAT: remote access trojan giving full control."],
+// Offense
+["Offense","What are the phases of a penetration test?","Pre-engagement (scope, rules of engagement, written permission) → Reconnaissance (passive OSINT, then active) → Scanning and enumeration → Exploitation → Post-exploitation (privilege escalation, lateral movement, proving impact) → Reporting (findings, risk rating, fixes) → retest. Always lead with authorisation."],
+["Offense","Nmap: what do -sS, -sV, -O, -p- and -sU do?","<code>-sS</code> SYN (half-open) scan, default as root. <code>-sV</code> service/version detection. <code>-O</code> OS detection. <code>-p-</code> all 65535 TCP ports. <code>-sU</code> UDP scan. <code>-A</code> aggressive (OS, version, scripts, traceroute). <code>-sC</code> default NSE scripts. <code>-Pn</code> skip ping, treat host as up."],
+["Offense","Useful Wireshark filters?","<code>ip.addr == 10.0.0.5</code>, <code>tcp.port == 443</code>, <code>http.request</code>, <code>dns</code>, <code>tcp.flags.syn == 1 &amp;&amp; tcp.flags.ack == 0</code> (SYN scans), <code>tls.handshake.type == 1</code> (Client Hello). Follow TCP Stream to read a conversation."],
+["Offense","Burp Suite: what are Proxy, Repeater and Intruder?","Proxy: intercepts and edits browser ↔ server traffic. Repeater: resend one request with manual changes to test behaviour. Intruder: automate payload lists into parts of a request (fuzzing, brute force). Also Decoder, Comparer, and Scanner in Pro."],
+["Offense","Vulnerability scan vs pentest vs red team?","Vuln scan: automated, broad, finds known issues (Nessus, OpenVAS, Qualys). Pentest: humans exploit within scope to prove impact. Red team: goal-based, stealthy emulation of a real adversary that also tests the blue team's detection and response."],
+["Offense","CVE vs CWE vs CVSS?","CVE: ID for a specific publicly known vulnerability (CVE-2021-44228 is Log4Shell). CWE: category of weakness (CWE-79 is XSS). CVSS: 0–10 severity score (Critical is 9.0+). Pair CVSS with CISA's KEV list or EPSS to see what's actually being exploited."],
+["Offense","Black box vs white box vs grey box testing?","Black box: tester knows nothing, like an outside attacker. White box: full access to source, architecture, credentials. Grey box: partial knowledge, e.g. a normal user account. Grey box is the most common balance of realism and depth."],
+["Offense","Reverse shell vs bind shell?","Bind shell: the target opens a listening port and the attacker connects in (often blocked by inbound firewall rules). Reverse shell: the target connects out to the attacker's listener (egress is often allowed, so it works more often). Defence: egress filtering, EDR alerts on shells spawned by web servers."],
+// Scenarios
+["Scenarios","A user clicked a phishing link and entered their password. What do you do?","Contain: reset their password, revoke active sessions/tokens, check MFA wasn't changed. Investigate: sign-in logs for logins from new IPs/locations, mailbox rules (forwarding is a classic), what the link did, whether a file was downloaded (check EDR). Scope: did others get the same email? Purge it. Block the domain. Then report, and send the user supportive training, not blame."],
+["Scenarios","One machine shows ransomware notes. What do you do first?","Isolate it from the network (EDR isolate or pull the cable) but don't power off, since memory holds evidence. Escalate per the IR plan. Identify the strain and patient zero, check for lateral movement and other infected hosts, check if data was exfiltrated. Restore from clean, offline backups after eradication. Don't pay without management, legal and law enforcement involvement. In India, report to CERT-In within 6 hours."],
+["Scenarios","SIEM shows 500 failed logins on one account, then a success. Walk through it.","Likely brute force or password spraying that worked. Check: source IPs and geolocation, the time pattern, whether many accounts were targeted (spraying), what the account did after login. Respond: disable or reset the account, kill sessions, block the IPs, enforce MFA and lockout policy, hunt for persistence."],
+["Scenarios","How would you secure a new Linux web server?","Patch and keep updated; remove unused services and packages; SSH keys only, no root login, maybe a non-default port and fail2ban; host firewall allowing only 80/443 and SSH from admin IPs; run the app as a non-root user; HTTPS with a strong TLS config; WAF; centralised logging and monitoring; backups; least-privilege DB credentials; regular vuln scans."],
+["Scenarios","You find a vulnerability on a company's website by accident. What do you do?","Stop testing; don't access or download data beyond what proves the issue. Look for a security.txt, bug bounty or vulnerability disclosure programme and report privately with clear steps. Give them reasonable time to fix before any disclosure. Shows ethics, which interviewers test for on purpose."],
+["Scenarios","Tell me about your home lab.","Interviewers love this. Example: VirtualBox/VMware with Kali, a vulnerable target (Metasploitable, DVWA), a Windows VM, maybe a small AD domain, and Wazuh or Splunk Free collecting logs. Describe one thing you attacked and then detected in the logs: that one sentence covers offence and defence."],
+// GRC
+["GRC","What are the NIST CSF 2.0 functions?","Govern (added in 2.0, 2024), Identify, Protect, Detect, Respond, Recover. Good for structuring any \"how would you build a security programme\" answer."],
+["GRC","What is ISO 27001?","International standard for an Information Security Management System (ISMS): risk assessment, policies and controls (Annex A, 93 controls in the 2022 version), and continual improvement. Organisations get certified by external auditors. SOC 2 is the US-style audit report equivalent often asked of SaaS companies."],
+["GRC","How do you treat a risk?","Mitigate (add controls), Transfer (insurance, outsourcing), Accept (documented sign-off when cost of control > impact), Avoid (stop the risky activity). Risk = likelihood × impact; residual risk is what's left after controls."],
+["GRC","Which Indian cyber rules should you know?","CERT-In's 2022 directions: report listed cyber incidents within 6 hours and keep logs for 180 days. The Digital Personal Data Protection (DPDP) Act 2023 governs personal data, with Rules notified in 2025. The IT Act 2000 covers cyber offences. GDPR is the EU equivalent to DPDP, often compared."],
+["GRC","Policy vs standard vs procedure vs guideline?","Policy: high-level management intent (\"all data must be protected\"). Standard: mandatory specific requirement (\"AES-256 for data at rest\"). Procedure: step-by-step how-to. Guideline: recommended, not mandatory."]
+];
+const D=[...new Set(C.map(c=>c[0]))];
+const K='cyprep-v1';
+let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+let f='All',order=[],i=0;
+const $=id=>document.getElementById(id);
+const build=()=>{order=C.map((c,n)=>n).filter(n=>f==='All'||C[n][0]===f);order.sort((a,b)=>(S[a]==='y')-(S[b]==='y'));i=0};
+const show=()=>{const n=order[i],c=C[n];$('dom').textContent=c[0]+(S[n]==='y'?' · known':S[n]==='n'?' · reviewing':'');$('pos').textContent=(i+1)+' of '+order.length;$('q').textContent=c[1];$('a').innerHTML=c[2];$('a').hidden=true;$('show').hidden=false;$('yes').hidden=$('no').hidden=true};
+const reveal=()=>{$('a').hidden=false;$('show').hidden=true;$('yes').hidden=$('no').hidden=false;$('yes').focus()};
+const next=()=>{i=(i+1)%order.length;show()};
+const mark=v=>{S[order[i]]=v;save();stats();next()};
+const stats=()=>{const y=Object.values(S).filter(v=>v==='y').length;$('pct').textContent=Math.round(y/C.length*100)+'%';$('tot').textContent=y+' of '+C.length+' cards known';
+$('bars').innerHTML=D.map(d=>{const ids=C.map((c,n)=>c[0]===d?n:-1).filter(n=>n>=0),t=ids.length,k=ids.filter(n=>S[n]==='y').length,r=ids.filter(n=>S[n]==='n').length;return `<div class="row"><span>${d}</span><span class="num">${k}/${t}</span><div class="bar"><i style="width:${k/t*100}%"></i><b style="width:${r/t*100}%"></b></div></div>`}).join('')};
+$('chips').innerHTML=['All',...D].map(d=>`<button class="chip" aria-pressed="${d===f}">${d}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;f=b.textContent;for(const x of $('chips').children)x.setAttribute('aria-pressed',x===b);build();show()});
+$('show').onclick=reveal;$('yes').onclick=()=>mark('y');$('no').onclick=()=>mark('n');$('skip').onclick=next;
+$('shuf').onclick=()=>{for(let j=order.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[order[j],order[r]]=[order[r],order[j]]}i=0;show()};
+$('reset').onclick=()=>{if($('reset').dataset.c){S={};save();stats();build();show();$('reset').textContent='Reset progress';delete $('reset').dataset.c}else{$('reset').dataset.c=1;$('reset').textContent='Tap again to confirm reset'}};
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea')||e.metaKey||e.ctrlKey)return;const k=e.key.toLowerCase();
+if(k===' '&&$('a').hidden&&!e.target.matches('button,a,summary')){e.preventDefault();reveal()}else if(k==='k'&&!$('a').hidden)mark('y');else if(k==='r'&&!$('a').hidden)mark('n');else if(k==='arrowright')next()});
+$('list').innerHTML=D.map(d=>`<details><summary>${d} (${C.filter(c=>c[0]===d).length})</summary><dl class="ref">${C.filter(c=>c[0]===d).map(c=>`<dt>${c[1].replace(/&/g,'&amp;').replace(/</g,'&lt;')}</dt><dd>${c[2]}</dd>`).join('')}</dl></details>`).join('');
+const L=['Re-read the job description; list 5 keywords and match each to a card or story','Research the company: products, sector, any recent security news','Resume open: be ready to explain every tool and project listed on it','Three STAR stories written down','Two questions for the interviewer chosen','Test camera, mic, internet and the meeting link (if online)','Water, notebook and pen ready','Join 5 minutes early; close notifications','After: send a short thank-you email the same day'];
+const CK='cyprep-check';let CS={};try{CS=JSON.parse(localStorage.getItem(CK))||{}}catch(e){}
+$('check').innerHTML=L.map((t,n)=>`<li><label><input type="checkbox" id="ck${n}" ${CS[n]?'checked':''}><span>${t}</span></label></li>`).join('');
+$('check').addEventListener('change',e=>{CS[e.target.id.slice(2)]=e.target.checked;try{localStorage.setItem(CK,JSON.stringify(CS))}catch(x){}});
+build();show();stats();
+}
+</script>
+</body>
+</html>
